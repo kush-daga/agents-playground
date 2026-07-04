@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Playground</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">⚡</span>
+      <div>
+        <h1>Agent Playground</h1>
+        <p>Watch an agent read its skill, think, call tools, and answer — step by step</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="model-badge" class="badge" title="Model powering the agent">model: —</span>
+      <button id="reset-btn" class="ghost-btn" title="Start a fresh conversation">↺ New conversation</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: the skill -->
+    <aside class="panel skill-panel">
+      <div class="panel-head">
+        <h2><span class="panel-icon amber">📜</span> Skill</h2>
+        <span class="hint">The agent's instructions — its job description</span>
+      </div>
+      <textarea id="skill-editor" spellcheck="false"></textarea>
+      <div class="panel-foot">
+        <span id="skill-status" class="status"></span>
+        <button id="skill-save" class="primary-btn">Save skill</button>
+      </div>
+      <div class="explainer">
+        Try it: change the agent's name or personality, hit <b>Save skill</b>,
+        then send a new message. The agent follows the new instructions
+        immediately — that's all a skill is.
+      </div>
+    </aside>
+
+    <!-- CENTER: the chat + step-by-step trace -->
+    <section class="chat">
+      <div id="messages">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-title">How an agent answers a message</div>
+          <ol class="legend">
+            <li><span class="legend-icon amber">📜</span><div><b>Reads its skill</b><span>the instructions in the left panel</span></div></li>
+            <li><span class="legend-icon violet">💭</span><div><b>Thinks</b><span>reasons privately about what you asked</span></div></li>
+            <li><span class="legend-icon cyan">🔧</span><div><b>Calls tools</b><span>picks from the right panel if one fits</span></div></li>
+            <li><span class="legend-icon green">💬</span><div><b>Answers</b><span>turns tool results into a reply</span></div></li>
+          </ol>
+          <div class="empty-sub">Try one of these:</div>
+          <div class="chips">
+            <button class="chip">hi</button>
+            <button class="chip">What's 847 × 392?</button>
+            <button class="chip">If I invest $10,000 at 7% for 20 years, what do I end up with?</button>
+            <button class="chip">Split a $180 dinner bill among 4 people with a 20% tip</button>
+          </div>
+        </div>
+      </div>
+      <form id="chat-form" autocomplete="off">
+        <input id="chat-input" placeholder="Say “hi” — or ask a money question…" />
+        <button id="send-btn" class="primary-btn">Send</button>
+      </form>
+    </section>
+
+    <!-- RIGHT: the tools -->
+    <aside class="panel tools-panel">
+      <div class="panel-head">
+        <h2><span class="panel-icon cyan">🔧</span> Tools</h2>
+        <span class="hint">Functions the agent can call</span>
+      </div>
+      <div id="tools-list"></div>
+      <div class="explainer">
+        The agent only sees each tool's <b>name</b>, <b>description</b>, and
+        <b>parameters</b> — and decides on its own when to call one. A card
+        lights up when its tool gets used.
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
